@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nocturne Esports, structure e-sport : équipes, matchs, actualités et recrutement.">
+<meta name="theme-color" content="#07070D">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Nocturne Esports</title>
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:700;font-display:swap;src:url(fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:700;font-display:swap;src:url(fonts/instrument-sans-latin-700-normal.woff2) format("woff2")}
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+/* Un seul thème : la nuit. Grands titres condensés, bandes pleine largeur, angles coupés. */
+:root{color-scheme:dark;--nuit:#07070d;--ardoise:#11111d;--trait:#26263b;--lune:#eeedf8;--brume:#9b99b8;--plasma:#7b4dff;--halo:#b59cff;--oeil:#b8f23a;
+--titre:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--texte:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--nuit);color:var(--lune);font:16px/1.6 var(--texte)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--oeil);outline-offset:3px}
+.w{max-width:1220px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--titre);font-weight:900;text-transform:uppercase;line-height:.92;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.4rem,6vw,4.2rem)}h3{font-size:1.6rem}
+p{margin:0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--nuit);border-bottom:1px solid var(--trait)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nuit);z-index:10}
+.bar{display:flex;align-items:center;gap:28px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:900 1.5rem var(--titre);letter-spacing:.06em}
+.logo svg{width:48px;height:48px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;max-width:100%}
+nav a{padding:8px 12px;font-weight:500;color:var(--brume);white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover{color:var(--lune)}nav a[aria-current]{color:var(--lune);border-color:var(--oeil)}
+.btn{display:inline-block;font:900 1.1rem var(--titre);text-transform:uppercase;letter-spacing:.06em;padding:12px 26px;background:var(--plasma);color:#fff;border:0;cursor:pointer;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn:hover{background:#8f68ff}
+.btn.alt{background:var(--ardoise);color:var(--lune)}
+.btn:focus-visible{clip-path:none}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--trait);background:radial-gradient(60% 90% at 78% 40%,#3a1f94 0,#160f3d 38%,transparent 70%),var(--nuit)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;padding-block:clamp(56px,11vw,130px)}
+.hero h1{font-size:clamp(4.2rem,17vw,13.5rem);letter-spacing:-.005em}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--halo)}
+.hero p{max-width:44ch;margin:22px 0 30px;color:var(--brume);font-size:1.1rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.match{background:var(--plasma);color:#fff}
+.match .w{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;justify-content:space-between;padding-block:18px}
+.match b{font:900 2rem/1 var(--titre);text-transform:uppercase}
+.cd{display:flex;gap:18px;font-variant-numeric:tabular-nums}.cd div{text-align:center;font-size:.8rem}.cd b{display:block}
+section{padding-block:clamp(52px,7vw,96px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.head a{color:var(--halo);font-weight:700}
+.note{color:var(--brume);font-size:.85rem;margin-top:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.jeu{min-height:360px;padding:24px;display:flex;flex-direction:column;justify-content:end;gap:8px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--c) 0,var(--ardoise) 65%);clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%);transition:transform .2s}
+.jeu:hover{transform:translateY(-4px)}
+.jeu i{position:absolute;top:8px;right:14px;font:900 9rem/1 var(--titre);font-style:normal;opacity:.14}
+.jeu h3{font-size:2.6rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{font:700 .95rem var(--texte);padding:9px 18px;background:none;color:var(--brume);border:1px solid var(--trait);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--lune);color:var(--nuit);border-color:var(--lune)}
+.joueur{background:var(--ardoise)}
+.joueur .p{aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2b2063,transparent 65%)}
+.joueur .p svg{width:46%;opacity:.35}
+.joueur div:last-child{padding:16px;border-top:2px solid var(--plasma)}
+.joueur small,.meta{color:var(--brume)}
+.ligne{display:grid;grid-template-columns:130px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--trait)}
+.ligne b{font:900 1.6rem/1 var(--titre);text-transform:uppercase}
+.tag{font-weight:700;font-variant-numeric:tabular-nums;padding:4px 12px;background:var(--ardoise)}
+.tag.v{background:var(--oeil);color:var(--nuit)}
+.actu{border-top:3px solid var(--trait);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.actu:first-child{border-color:var(--oeil)}
+.prod{background:var(--ardoise);padding:18px;display:flex;flex-direction:column;gap:8px}
+.prod svg{width:100%;aspect-ratio:1}
+.bande{background:var(--ardoise);border-block:1px solid var(--trait)}
+.slot{border:1px dashed var(--trait);min-height:110px;display:grid;place-items:center;text-align:center;color:var(--brume);padding:12px}
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:4px;font-weight:700}
+input,select,textarea{font:inherit;background:var(--nuit);color:var(--lune);border:1px solid var(--trait);padding:11px;width:100%}
+#sortie{white-space:pre-wrap;background:var(--nuit);border:1px solid var(--oeil);padding:16px}
+footer{border-top:1px solid var(--trait);padding-block:40px;color:var(--brume)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:700px){nav{margin-left:0;width:100%}.ligne{grid-template-columns:1fr auto}.ligne span:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<mask id="g" maskUnits="userSpaceOnUse" x="-10" y="-10" width="130" height="120"><rect x="-10" y="-10" width="130" height="120" fill="#fff"/><path d="M20 72V30H31L43 52V30H54V72H43L31 50V72Z M61 30H92V40H73V46H88V56H73V62H92V72H61Z" transform="translate(6 0) skewX(-8)" fill="#000" stroke="#000" stroke-width="7"/></mask>
+<symbol id="m" viewBox="6 0 90 100"><path d="M58 6.700A45 45 0 1 0 90 74A40 40 0 0 1 58 6.700Z" fill="#7b4dff" mask="url(#g)"/><path d="M20 72V30H31L43 52V30H54V72H43L31 50V72Z M61 30H92V40H73V46H88V56H73V62H92V72H61Z" transform="translate(6 0) skewX(-8)" fill="#eeedf8"/></symbol>
+<symbol id="s" viewBox="0 0 100 100"><path fill="#b59cff" d="M50 14a17 17 0 1 1 0 34 17 17 0 0 1 0-34ZM16 94c2-26 16-40 34-40s32 14 34 40Z"/></symbol>
+</svg>
+
+<header><div class="w bar">
+<a class="logo" href="#accueil"><svg><use href="#m"/></svg>NOCTURNE</a>
+<nav aria-label="Principal"><a href="#accueil">Accueil</a><a href="#equipes">Équipes</a><a href="#matchs">Matchs</a><a href="#actus">Actus</a><a href="#boutique">Boutique</a><a href="#structure">La structure</a><a href="#rejoindre">Rejoindre</a></nav>
+</div></header>
+
+<main>
+<div data-v="accueil">
+  <div class="hero"><canvas id="ciel" aria-hidden="true"></canvas><div class="w">
+    <h1>Nocturne<span>Esports</span></h1>
+    <p>La nuit, c'est là qu'on s'entraîne. Le reste, c'est ce que vous voyez sur scène.</p>
+    <div class="row"><a class="btn" href="#equipes">Voir les équipes</a><a class="btn alt" href="#rejoindre">Nous rejoindre</a></div>
+  </div></div>
+  <div class="match"><div class="w" id="prochain"></div></div>
+  <section class="w"><div class="head"><h2>Nos arènes</h2><a href="#equipes">Tous les rosters</a></div><div class="grid" id="jeux"></div></section>
+  <div class="bande"><section class="w"><div class="head"><h2>Dernières actus</h2><a href="#actus">Tout lire</a></div><div class="grid actus"></div></section></div>
+  <section class="w"><div class="head"><h2>Partenaires</h2><a href="#structure">Devenir partenaire</a></div><div class="grid" id="part"></div></section>
+</div>
+
+<section class="w" data-v="equipes" hidden><div class="head"><h2>Les équipes</h2></div><div class="tabs" id="tabs"></div><div class="grid" id="roster"></div></section>
+
+<section class="w" data-v="matchs" hidden><div class="head"><h2>Matchs</h2></div><h3>À venir</h3><div id="avenir"></div><h3 style="margin-top:48px">Résultats</h3><div id="res"></div></section>
+
+<section class="w" data-v="actus" hidden><div class="head"><h2>Actualités</h2></div><div class="grid actus"></div></section>
+
+<section class="w" data-v="boutique" hidden><div class="head"><h2>Boutique</h2></div><div class="grid" id="shop"></div><p class="note">Aperçu de la collection. La vente n'est pas encore ouverte.</p></section>
+
+<section class="w" data-v="structure" hidden><div class="head"><h2>La structure</h2></div>
+<div class="grid">
+<div class="actu"><h3>Performance</h3><p>Des entraînements planifiés, des reviews après chaque match et un staff identifié pour chaque roster.</p></div>
+<div class="actu"><h3>Formation</h3><p>Une académie pour repérer les joueurs prometteurs et les amener vers l'équipe principale.</p></div>
+<div class="actu"><h3>Communauté</h3><p>Des lives, des tournois ouverts et un Discord où l'on suit les équipes toute la saison.</p></div>
+</div>
+<h3 style="margin:56px 0 8px">Organigramme</h3>
+<div id="staff"></div>
+<h3 style="margin:56px 0 8px">Devenir partenaire</h3><p class="meta">Visibilité sur le maillot, les lives et les réseaux. <span id="mail"></span></p>
+</section>
+
+<section class="w" data-v="rejoindre" hidden><div class="head"><h2>Rejoindre la meute</h2></div>
+<form id="f">
+<label for="pseudo">Pseudo<input id="pseudo" required></label>
+<label for="poste">Candidature<select id="poste"><option>Joueur Rocket League</option><option>Joueur Valorant</option><option>Coach / analyste</option><option>Monteur / graphiste</option><option>Community manager</option></select></label>
+<label for="niveau">Niveau ou expérience<input id="niveau" required></label>
+<label for="motiv">Pourquoi Nocturne ?<textarea id="motiv" rows="4"></textarea></label>
+<div><button class="btn">Préparer ma candidature</button></div>
+</form>
+<div id="bloc" hidden style="margin-top:24px;max-width:560px"><p id="envoi"></p><div id="sortie"></div><button class="btn alt" id="copier" style="margin-top:12px">Copier</button></div>
+</section>
+</main>
+
+<footer><div class="w"><a class="logo" href="#accueil"><svg><use href="#m"/></svg>NOCTURNE ESPORTS</a><span id="liens"></span><span>© 2026 Nocturne Esports</span></div></footer>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const D=window.NOCTURNE;
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const jour=d=>new Date(d).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+const vide=(t,x)=>`<div class="slot" style="grid-column:1/-1;margin-block:12px"><div><h3>${t}</h3><p>${x}</p></div></div>`;
+$("#jeux").innerHTML=D.jeux.map(j=>`<a class="jeu" style="--c:${esc(j.couleur)}" href="#equipes" data-j="${esc(j.nom)}"><i>${esc(j.sigle)}</i><h3>${esc(j.nom)}</h3><span>Voir le roster</span></a>`).join("");
+function roster(n){const j=D.jeux.find(x=>x.nom===n);$("#roster").innerHTML=j.joueurs.length?j.joueurs.map(p=>`<article class="joueur"><div class="p">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.pseudo)}" style="width:100%;height:100%;object-fit:cover">`:'<svg><use href="#s"/></svg>'}</div><div><h3>${esc(p.pseudo)}</h3><small>${esc(p.role)}</small></div></article>`).join(""):vide("Roster bientôt annoncé",'Tu veux en faire partie ? <a href="#rejoindre" style="color:var(--halo)">Envoie ta candidature</a>.');document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===n))}
+$("#tabs").innerHTML=D.jeux.map(j=>`<button>${esc(j.nom)}</button>`).join("");
+$("#tabs").onclick=e=>e.target.tagName==="BUTTON"&&roster(e.target.textContent);
+$("#jeux").onclick=e=>{const a=e.target.closest("[data-j]");a&&roster(a.dataset.j)};
+roster(D.jeux[0].nom);
+const l=(d,t,s,tag,c="")=>`<div class="ligne"><span class="meta">${esc(d)}</span><span><b>${esc(t)}</b><br><span class="meta">${esc(s)}</span></span>${tag?`<span class="tag ${c}">${esc(tag)}</span>`:""}</div>`;
+const suivants=D.matchs.filter(m=>new Date(m.date)>Date.now()).sort((a,b)=>new Date(a.date)-new Date(b.date));
+$("#avenir").innerHTML=suivants.map(m=>l(jour(m.date),"Nocturne vs "+m.adversaire,m.jeu+" · "+m.competition,new Date(m.date).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))).join("")||vide("Calendrier bientôt annoncé","Les prochains matchs apparaîtront ici.");
+$("#res").innerHTML=D.resultats.map(m=>l(jour(m.date),"Nocturne vs "+m.adversaire,m.jeu+" · "+m.competition,m.score,m.victoire?"v":"")).join("")||vide("La saison commence","Aucun résultat pour le moment.");
+const pm=suivants[0];
+$("#prochain").innerHTML=pm?`<div><div>Prochain match · ${esc(pm.jeu)}</div><b>Nocturne vs ${esc(pm.adversaire)}</b></div><div class="cd" id="cd"></div><a class="btn alt" href="#matchs">Calendrier</a>`:'<div><div>Saison 2027</div><b>La meute se forme</b></div><a class="btn alt" href="#rejoindre">Postuler</a>';
+document.querySelectorAll(".actus").forEach(e=>e.innerHTML=D.actus.map(a=>`<article class="actu"><span class="meta">${esc(a.categorie)}</span><h3>${esc(a.titre)}</h3><p class="meta">${esc(a.texte)}</p></article>`).join(""));
+$("#part").innerHTML=D.partenaires.map(p=>`<a class="slot" href="${esc(p.lien)}" target="_blank" rel="noopener"><img src="${esc(p.logo)}" alt="${esc(p.nom)}" style="max-height:70px"></a>`).join("")||vide("Votre marque ici","Accompagnez le lancement de Nocturne Esports.");
+$("#mail").textContent=D.contactPartenaires?"Contact : "+D.contactPartenaires:"";
+$("#liens").innerHTML=Object.entries({...D.reseaux,Discord:D.discord}).filter(([,u])=>u).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(" · ");
+$("#envoi").innerHTML="Copiez ce texte et envoyez-le "+(D.discord?`sur <a href="${esc(D.discord)}" target="_blank" rel="noopener" style="color:var(--halo)">notre Discord</a>.`:"à la structure.");
+const formes={"Maillot Pro":"M32 16 8 30l8 18 10-4v42h48V44l10 4 8-18-24-14c-4 10-32 10-36 0Z","Hoodie Minuit":"M36 14c6-8 22-8 28 0l14 8 12 48-12 4-6-24v38H28V50l-6 24-12-4 12-48Z","Casquette":"M18 62c0-42 60-42 62-4l16 8c-10 8-22 4-32 0H18Z"};
+$("#shop").innerHTML=Object.entries(formes).map(([n,d])=>`<article class="prod"><svg viewBox="0 0 100 100" role="img" aria-label="${n}"><path fill="#1f1a45" stroke="#7b4dff" d="${d}"/><use href="#m" x="39" y="40" width="22" height="22"/></svg><h3>${n}</h3><span class="meta">Bientôt disponible</span></article>`).join("");
+$("#staff").innerHTML=D.staff.map(p=>l(p.role,p.nom||"À nommer","","")).join("");
+function route(){let h=location.hash.slice(1);if(!document.querySelector(`[data-v="${h}"]`))h="accueil";document.querySelectorAll("[data-v]").forEach(e=>e.hidden=e.dataset.v!==h);document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo({top:0,behavior:"instant"});ciel()}
+addEventListener("hashchange",route);
+function cd(){if(!pm)return;let s=Math.max(0,(new Date(pm.date)-Date.now())/1000|0);$("#cd").innerHTML=[["jours",s/86400],["heures",s/3600%24],["min",s/60%60]].map(([n,v])=>`<div><b>${String(v|0).padStart(2,"0")}</b>${n}</div>`).join("")}
+cd();setInterval(cd,30000);
+function ciel(){const c=$("#ciel"),w=c.clientWidth,h=c.clientHeight;if(!w)return;c.width=w;c.height=h;const x=c.getContext("2d");let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<w/7;i++){x.fillStyle=`rgba(230,225,255,${r()*.6})`;x.fillRect(r()*w,r()*h,r()<.9?1:2,1)}
+const m=w<700,cx=w*(m?.82:.78),cy=h*(m?.13:.42),R=m?w*.13:Math.min(h*.3,w*.22);x.shadowColor="#9d78ff";x.shadowBlur=50;x.fillStyle="#d8ccff";x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.shadowBlur=0;x.globalCompositeOperation="destination-out";x.beginPath();x.arc(cx-R*.38,cy-R*.22,R*.95,0,7);x.fill();x.globalCompositeOperation="source-over";
+x.strokeStyle="#b8f23a";x.lineWidth=2;x.beginPath();x.moveTo(w*.55,h);x.lineTo(w,h*.55);x.stroke()}
+addEventListener("resize",ciel);
+$("#f").onsubmit=e=>{e.preventDefault();$("#sortie").textContent=`Candidature Nocturne Esports\nPseudo : ${$("#pseudo").value}\nPoste : ${$("#poste").value}\nExpérience : ${$("#niveau").value}\nMotivation : ${$("#motiv").value||"-"}`;$("#bloc").hidden=false};
+$("#copier").onclick=()=>{const sel=()=>getSelection().selectAllChildren($("#sortie"));navigator.clipboard.writeText($("#sortie").textContent).then(()=>$("#copier").textContent="Copié").catch(sel)};
+route();document.fonts&&document.fonts.ready.then(ciel);
+</script>
+</body>
+</html>
